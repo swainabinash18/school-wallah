@@ -242,7 +242,7 @@ async function boot(){
   }
   $('prog').style.width='100%'; setTimeout(()=>$('prog').style.opacity=0,600);
   $('stTotal').textContent=fmt(S.length);
-  $('stStates').textContent=fmt(new Set(S.map(s=>s.st)).size);
+  $('stStates').textContent=fmt(new Set(S.filter(s=>M.states[s.st]!=='Outside India').map(s=>M.states[s.st].replace('DAMAN & DIU','DADAR & NAGAR HAVELI'))).size);
   $('stDist').textContent=fmt(new Set(S.map(s=>s.di)).size);
   $('stGeo').textContent=fmt(S.filter(s=>s.g===1||s.g===2).length);
   fillSelects(); drawMapBase(); route(); applyFilters();
